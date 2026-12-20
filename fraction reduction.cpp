@@ -21,6 +21,9 @@ int main() {
         return 1;
     }
 
+    int origM = m;
+    int origN = n;
+
     int a = m;
     int b = n;
 
@@ -34,11 +37,20 @@ int main() {
         a = b;
         b = r;
     }
+    
+    if (a < 0) {
+        a = -a;
+    }
 
-    int newM = m / a;
-    int newN = n / a;
+    int newM = origM / a;
+    int newN = origN / a;
 
-    std::cout << "Исходная дробь: " << m << "/" << n << "\n";
+    if (newN < 0) {
+        newN = -newN;
+        newM = -newM;
+    }
+
+    std::cout << "Исходная дробь: " << origM << "/" << origN << "\n";
     std::cout << "НОД = " << a << "\n";
     std::cout << "Несократимый вид: " << newM << "/" << newN << "\n";
 
