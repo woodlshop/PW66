@@ -19,18 +19,19 @@ int main() {
         std::cout << "Ошибка: поддерживаются только 6 или 8 цифр.\n";
         return 1;
     }
-
-    
     int half = len / 2;
 
-    int sum1 = (s[0] - '0') + (s[1] - '0') + (s[2] - '0');
-    if (half > 3) {          // если half == 4, значит это 8 цифр
-        sum1 += (s[3] - '0');
+    int i = 0;
+    int sum1 = 0;
+    while (i < half) {
+        sum1 += (s[i] - '0');
+        ++i;
     }
-
-    int sum2 = (s[half] - '0') + (s[half + 1] - '0') + (s[half + 2] - '0');
-    if (half > 3) {
-        sum2 += (s[half + 3] - '0');
+    i = half;
+    int sum2 = 0;
+    while (i < len) {
+        sum2 += (s[i] - '0');
+        ++i;
     }
 
     std::cout << "Сумма первой половины: " << sum1 << "\n";
